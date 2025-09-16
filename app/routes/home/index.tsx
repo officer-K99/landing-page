@@ -8,6 +8,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function HomePage() {
-  console.log("first");
   return <section>my app</section>;
 }
