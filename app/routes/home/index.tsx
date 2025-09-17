@@ -1,5 +1,6 @@
 import type { Route } from "./+types/index";
-import Hero from "~/components/Hero";
+import FeaturedProjects from "~/components/FeaturedProjects";
+import type { ProjectsDataTypes } from "~/constants/types";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -8,6 +9,24 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function HomePage() {
-  return <section>Home page</section>;
-}
+export const loader = async ({
+  request,
+}: Route.LoaderArgs): Promise<ProjectsDataTypes[]> => {
+  const fetchedData = await fetch(`${import.meta.env.VITE_BASE_URL}/projects`);
+  if (!fetchedData.ok)
+    throw new Response("failed to fetch data", { status: 500 });
+
+  const data = await fetchedData.json();
+  const filteredData = data.filter((item: ProjectsDataTypes) => item.featured);
+  return filteredData;
+};
+
+const HomePage = ({ loaderData }: Route.ComponentProps) => {
+  return (
+    <>
+      <FeaturedProjects projects={loaderData} count={2} />
+    </>
+  );
+};
+
+export default HomePage;
