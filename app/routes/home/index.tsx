@@ -1,5 +1,6 @@
 import type { Route } from "./+types/index";
 import FeaturedProjects from "~/components/FeaturedProjects";
+import AboutPreview from "~/components/AboutPreview";
 import type { ProjectsDataTypes } from "~/constants/types";
 
 export function meta({}: Route.MetaArgs) {
@@ -25,6 +26,7 @@ const HomePage = ({ loaderData }: Route.ComponentProps) => {
   return (
     <>
       <FeaturedProjects projects={loaderData} count={2} />
+      <AboutPreview />
     </>
   );
 };
