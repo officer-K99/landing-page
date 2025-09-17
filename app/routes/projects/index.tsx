@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 export const loader = async ({
   request,
 }: Route.LoaderArgs): Promise<{ projects: ProjectsDataTypes[] }> => {
-  const fetchedData = await fetch("http://localhost:8000/projects");
+  const fetchedData = await fetch(`${import.meta.env.VITE_BASE_URL}/projects`);
   const data = await fetchedData.json();
 
   return { projects: data };

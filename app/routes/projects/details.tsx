@@ -9,8 +9,9 @@ export const clientLoader = async ({
   params,
 }: Route.ClientLoaderArgs): Promise<ProjectsDataTypes> => {
   const fetchedData = await fetch(
-    `http://localhost:8000/projects/${params.id}`
+    `${import.meta.env.VITE_BASE_URL}/projects/${params.id}`
   );
+
   if (!fetchedData.ok)
     throw new Response("failed to fetch data", { status: 404 });
 
