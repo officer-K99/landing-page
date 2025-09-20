@@ -8,3 +8,13 @@ export interface ProjectsDataTypes {
   category: string;
   featured: boolean;
 }
+
+export interface PostDataTypes {
+  id: string;
+  slug: string;
+  title: string;
+  body: string;
+  excerpt: string;
+  date: string;
+  image: string;
+}
