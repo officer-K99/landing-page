@@ -3,20 +3,22 @@ import type { ProjectsDataTypes } from "~/constants/types";
 import type { FC } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router";
+import projectsData from "../../../data/db.json";
 
 export const clientLoader = async ({
   request,
   params,
-}: Route.ClientLoaderArgs): Promise<ProjectsDataTypes> => {
-  const fetchedData = await fetch(
-    `${import.meta.env.VITE_BASE_URL}/projects/${params.id}`
-  );
+}: Route.ClientLoaderArgs): Promise<any> => {
+  // const fetchedData = await fetch(
+  // `${import.meta.env.VITE_BASE_URL}/projects/${params.id}`
+  // );
 
-  if (!fetchedData.ok)
-    throw new Response("failed to fetch data", { status: 404 });
+  // if (!fetchedData.ok)
+  // throw new Response("failed to fetch data", { status: 404 });
 
-  const data = await fetchedData.json();
+  // const data = await fetchedData.json();
 
+  const data = projectsData.projects.find((item: any) => item.id == params.id);
   return data;
 };
 

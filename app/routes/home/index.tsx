@@ -2,6 +2,7 @@ import type { Route } from "./+types/index";
 import FeaturedProjects from "~/components/FeaturedProjects";
 import AboutPreview from "~/components/AboutPreview";
 import type { ProjectsDataTypes } from "~/constants/types";
+import projectsData from "../../../data/db.json";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -10,15 +11,15 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export const loader = async ({
-  request,
-}: Route.LoaderArgs): Promise<ProjectsDataTypes[]> => {
-  const fetchedData = await fetch(`${import.meta.env.VITE_BASE_URL}/projects`);
-  if (!fetchedData.ok)
-    throw new Response("failed to fetch data", { status: 500 });
+export const loader = async ({ request }: Route.LoaderArgs): Promise<any[]> => {
+  // const fetchedData = await fetch(`${import.meta.env.VITE_BASE_URL}/projects`);
+  // if (!fetchedData.ok)
+  // throw new Response("failed to fetch data", { status: 500 });
 
-  const data = await fetchedData.json();
-  const filteredData = data.filter((item: ProjectsDataTypes) => item.featured);
+  // const data = await fetchedData.json();
+  const filteredData = projectsData.projects.filter(
+    (item: any) => item.featured
+  );
   return filteredData;
 };
 

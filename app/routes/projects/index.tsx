@@ -4,14 +4,15 @@ import { useState } from "react";
 import ProjectsCard from "~/components/ProjectsCard";
 import Pagination from "~/components/Pagination";
 import { AnimatePresence, motion } from "framer-motion";
+import projectsData from "../../../data/db.json";
 
 export const loader = async ({
   request,
-}: Route.LoaderArgs): Promise<{ projects: ProjectsDataTypes[] }> => {
-  const fetchedData = await fetch(`${import.meta.env.VITE_BASE_URL}/projects`);
-  const data = await fetchedData.json();
+}: Route.LoaderArgs): Promise<{ projects: any[] }> => {
+  // const fetchedData = await fetch(`${import.meta.env.VITE_BASE_URL}/projects`);
+  // const data = await fetchedData.json();
 
-  return { projects: data };
+  return { projects: projectsData.projects };
 };
 
 const ProjectsPage = ({ loaderData }: Route.ComponentProps) => {
